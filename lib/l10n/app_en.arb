@@ -1,0 +1,325 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "HR Forward",
+
+  "historyTooltip": "History",
+  "deviceTooltip": "Band device",
+  "logTooltip": "Logs",
+  "useMockSource": "Use mock source",
+  "noStartableSinks": "No output channel can start. Complete the channel configuration first.",
+  "reconnect": "Reconnect",
+  "retryPermission": "Retry permission",
+  "closeConnection": "Disconnect",
+  "startForwarding": "Start forwarding",
+  "stopForwarding": "Stop forwarding",
+
+  "stateStopped": "Connection off",
+  "stateScanning": "Scanning for device…",
+  "stateConnecting": "Connecting…",
+  "stateConnected": "Connected",
+  "stateReconnecting": "Reconnecting…",
+  "stateNoPermission": "No Bluetooth permission",
+  "waitingForData": "Waiting for data…",
+  "mockSourceName": "Mock source",
+
+  "notifChannelDescription": "Persistent notification while the app is running",
+  "notifBpm": "{bpm} bpm",
+  "@notifBpm": {
+    "placeholders": {
+      "bpm": {"type": "int"}
+    }
+  },
+  "notifSearching": "Looking for device",
+  "notifForwarding": "forwarding ({count} channels)",
+  "@notifForwarding": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "notifNotForwarding": "not forwarding",
+  "notifWaiting": "Waiting for heart rate…",
+
+  "newProfileSheetTitle": "New profile",
+  "blankProfile": "Blank profile",
+  "newProfileDefaultName": "New profile",
+  "noProfilesHint": "No profiles yet. A profile stores a set of output channels you can apply in one tap.",
+  "createFromTemplate": "Create from template",
+  "profileLabel": "Profile",
+  "editProfileTooltip": "Edit profile",
+  "newProfileTooltip": "New profile",
+
+  "historyTitle": "History",
+  "showMergeTooltip": "Show merge actions",
+  "clearAllMenu": "Clear all records",
+  "noRecordsHint": "No records yet. Heart rate is recorded automatically for every connection.",
+  "noMergeableSnack": "Nothing to merge (adjacent records must be within 10 minutes)",
+  "mergeDialogTitle": "Merge records?",
+  "mergeDialogBody": "Merges the record at {laterTime} into the record at {earlierTime}.\nThe {gap} in between stays visible as a hole in the chart. Merging cannot be undone.",
+  "@mergeDialogBody": {
+    "placeholders": {
+      "laterTime": {"type": "String"},
+      "earlierTime": {"type": "String"},
+      "gap": {"type": "String"}
+    }
+  },
+  "mergeAction": "Merge",
+  "mergeFailedSnack": "Merge failed: {error}",
+  "@mergeFailedSnack": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "mergeChip": "{gap} gap · merge",
+  "@mergeChip": {
+    "placeholders": {
+      "gap": {"type": "String"}
+    }
+  },
+  "deleteRecordDialogTitle": "Delete this record?",
+  "deleteRecordDialogBody": "{time}, {duration}",
+  "@deleteRecordDialogBody": {
+    "placeholders": {
+      "time": {"type": "String"},
+      "duration": {"type": "String"}
+    }
+  },
+  "clearAllDialogTitle": "Clear all records?",
+  "clearAllDialogBody": "Deletes every heart rate record and forwarding span. This cannot be undone.",
+  "clearAction": "Clear",
+  "deleteAction": "Delete",
+  "cancelAction": "Cancel",
+  "saveTooltip": "Save",
+  "gapNote": "{gap} without data",
+  "@gapNote": {
+    "placeholders": {
+      "gap": {"type": "String"}
+    }
+  },
+  "statsLine": "avg {avg} · max {max} · min {min} bpm",
+  "@statsLine": {
+    "placeholders": {
+      "avg": {"type": "int"},
+      "max": {"type": "int"},
+      "min": {"type": "int"}
+    }
+  },
+  "hasForwardingTooltip": "Has forwarding spans",
+
+  "durationHoursMinutes": "{hours} h {minutes} min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {"type": "int"},
+      "minutes": {"type": "int"}
+    }
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+  "durationSeconds": "{seconds} s",
+  "@durationSeconds": {
+    "placeholders": {
+      "seconds": {"type": "int"}
+    }
+  },
+
+  "spansTitle": "Forwarding spans (tap to inspect)",
+  "noSpans": "No forwarding during this session.",
+  "statDuration": "Duration",
+  "statAvg": "Avg",
+  "statMax": "Max",
+  "statMin": "Min",
+  "statGap": "No data",
+  "tooFewSamples": "Not enough samples to draw",
+  "defaultSpanName": "Forwarding",
+
+  "devicePageTitle": "Band device",
+  "prerequisiteTitle": "Before you start",
+  "prerequisiteBody": "The band only appears as a standard Bluetooth heart rate device after you enable heart rate broadcast on it:\nMi Band: Settings → Workout settings → Heart rate broadcast (it does not turn on automatically during workouts).\nAny standard BLE heart rate device (chest strap, watch) works too.",
+  "unknownDeviceName": "(unnamed)",
+  "unbindAction": "Unbind",
+  "noBoundDevice": "No bound device",
+  "noBoundDeviceHint": "Without a binding, the first heart rate device found by scanning is used",
+  "scanningAction": "Scanning… (tap to stop)",
+  "scanAction": "Scan for heart rate devices",
+  "deviceSignal": "{id}  signal {rssi} dBm",
+  "@deviceSignal": {
+    "placeholders": {
+      "id": {"type": "String"},
+      "rssi": {"type": "int"}
+    }
+  },
+  "bindAction": "Bind",
+  "boundSnack": "Bound",
+  "needBlePermission": "Bluetooth permission is required to scan",
+  "scanFailedSnack": "Scan failed: {error}",
+  "@scanFailedSnack": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "bluetoothOff": "Bluetooth is off",
+  "emptyScanHint": "If nothing shows up, make sure heart rate broadcast is enabled on the band and no other device holds its connection.",
+
+  "logTitle": "Logs",
+  "clearTooltip": "Clear",
+  "noLogs": "No logs yet",
+
+  "editProfileTitle": "Edit profile",
+  "duplicateMenu": "Duplicate as new profile",
+  "exportMenu": "Export to clipboard",
+  "importMenu": "Import from clipboard (overwrite)",
+  "deleteMenu": "Delete",
+  "profileNameLabel": "Profile name",
+  "outputChannels": "Output channels",
+  "addChannel": "Add output channel",
+  "saveHint": "Changes take effect after saving with the ✓ button; they hot-apply while forwarding.",
+  "duplicatedSnack": "Duplicated. The copy becomes a new profile after saving.",
+  "exportedSnack": "Exported to clipboard",
+  "importFailedSnack": "Import failed: the clipboard is not valid profile JSON",
+  "deleteProfileDialogTitle": "Delete \"{name}\"?",
+  "@deleteProfileDialogTitle": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "profileNotFound": "Profile not found",
+  "profileCopyName": "{name} copy",
+  "@profileCopyName": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "oscSheetSubtitle": "VRChat / HeartBeatQuest / any OSC receiver",
+  "httpServerSheetSubtitle": "OBS widget page + /heartrate long-polling + /json",
+  "wsServerSheetSubtitle": "Push heart rate messages to connected clients",
+  "httpPushSheetSubtitle": "POST heart rate to a custom URL",
+  "mqttSheetSubtitle": "Publish to an MQTT broker (e.g. Home Assistant)",
+
+  "channelPageTitle": "{kind} channel",
+  "@channelPageTitle": {
+    "placeholders": {
+      "kind": {"type": "String"}
+    }
+  },
+  "channelNameLabel": "Channel name",
+
+  "sinkKindHttpServer": "HTTP server",
+  "sinkKindWsServer": "WebSocket server",
+  "sinkKindHttpPush": "HTTP push",
+  "portSummary": "port {port}",
+  "@portSummary": {
+    "placeholders": {
+      "port": {"type": "int"}
+    }
+  },
+  "oscSummary": "{host}:{port} ({count} params)",
+  "@oscSummary": {
+    "placeholders": {
+      "host": {"type": "String"},
+      "port": {"type": "int"},
+      "count": {"type": "int"}
+    }
+  },
+  "noChannelsHint": "This profile has no output channels. Tap edit above to add one.",
+  "needsConfigSubtitle": "Needs setup: {error}. Tap to fill in.",
+  "@needsConfigSubtitle": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "statusNeedsConfig": "needs setup",
+  "statusNotRunning": "stopped",
+  "statusDisabled": "disabled",
+  "statusStarting": "starting",
+  "statusRunning": "running",
+  "statusError": "error",
+
+  "issueMissingHost": "target address missing",
+  "issueMissingMappings": "no parameter mappings",
+  "issueInvalidUrl": "invalid URL",
+  "issueMissingBroker": "broker address missing",
+
+  "sinkSentCount": "sent {count}",
+  "@sinkSentCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "sinkPushedCount": "pushed {count}",
+  "@sinkPushedCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "sinkPublishedCount": "published {count}",
+  "@sinkPublishedCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "sinkClientsCount": "{count, plural, one{1 client} other{{count} clients}}",
+  "@sinkClientsCount": {
+    "placeholders": {
+      "count": {"type": "num"}
+    }
+  },
+  "sinkInvalidUrl": "Invalid URL: {url}",
+  "@sinkInvalidUrl": {
+    "placeholders": {
+      "url": {"type": "String"}
+    }
+  },
+  "sinkBrokerEmpty": "Broker address is empty",
+  "sinkTargetEmpty": "Target address is empty",
+  "sinkReconnecting": "Disconnected, reconnecting",
+
+  "targetAddressLabel": "Target address",
+  "targetAddressHint": "e.g. 192.168.1.100 (for VRChat: the PC running it)",
+  "discoverTooltip": "Discover LAN OSC devices (e.g. HeartBeatQuest on Quest)",
+  "portLabel": "Port",
+  "throttleLabel": "Send throttle (ms, 0 = every sample)",
+  "paramMappings": "Parameter mappings",
+  "paramMappingsHint": "One reading can be sent as several OSC parameters at once (VRChat avatars often use HR + FloatHR). HeartBeatQuest lists every address it receives, so any address works.",
+  "oscAddressLabel": "OSC address",
+  "valueFormatLabel": "Value format",
+  "formatIntRaw": "Int (raw bpm)",
+  "formatFloatRaw": "Float (raw bpm)",
+  "formatFloatNormalized": "Float 0..1 (normalized to range)",
+  "formatFloatCentered": "Float -1..1 (bpm/127.5-1, VRChat convention)",
+  "formatBoolAbove": "Bool (true above threshold)",
+  "minBpmLabel": "Min bpm",
+  "maxBpmLabel": "Max bpm",
+  "thresholdLabel": "Threshold bpm",
+  "addParam": "Add parameter",
+  "discoveryTitle": "Discover OSC devices",
+  "discoverySearching": "Searching for _osc._udp services…\n\nHeartBeatQuest must enable mDNS in its OSC settings.",
+
+  "targetUrlLabel": "Target URL",
+  "methodLabel": "Method",
+  "bodyTemplateLabel": "Body template (ignored for GET)",
+  "pushIntervalLabel": "Push interval (ms, 0 = every sample)",
+  "onChangeOnlyTitle": "Push only when bpm changes",
+  "onChangeOnlySubtitle": "Applies when the interval is 0; avoids pushing duplicate values",
+  "brokerLabel": "Broker address",
+  "brokerHint": "e.g. 192.168.1.10 or broker.emqx.io",
+  "usernameLabel": "Username (optional)",
+  "passwordLabel": "Password (optional)",
+  "qos0": "0 - at most once",
+  "qos1": "1 - at least once",
+  "qos2": "2 - exactly once",
+  "payloadTemplateLabel": "Payload template",
+  "templateHelp": "Placeholders: '{{'bpm'}}' heart rate, '{{'ts'}}' ms timestamp, '{{'iso'}}' ISO8601 time",
+
+  "listenPortLabel": "Listen port",
+  "lanAddresses": "LAN addresses",
+  "httpRoutesHelp": "Routes:\n/          OBS widget page (use this address as a browser source)\n/heartrate long-polling, returns the number when bpm changes (miband-heart-rate-osc compatible)\n/json      '{\"bpm\":72,\"measured_at\":\"…\"}' (HRCounter WebRequest compatible)",
+
+  "templateVrchatDesc": "Sends HR (int) and FloatHR (-1..1) via OSC to VRChat on this machine (port 9000)",
+  "templateQuestDesc": "Sends OSC to the Beat Saber heart rate mod on Quest (use Discover in the channel editor to fill in the Quest address)",
+  "templateObsName": "OBS widget",
+  "templateObsDesc": "HTTP server (port 3030); point an OBS browser source at http://phone-ip:3030"
+}
