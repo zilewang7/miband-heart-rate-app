@@ -74,50 +74,69 @@ class _SessionDetailPageState extends State<SessionDetailPage> {
 
     return Scaffold(
       appBar: AppBar(title: Text(formatDateTime(summary.start))),
-      // Header (stats + chart) scrolls away; the span list fills the rest of
-      // the screen and scrolls on its own.
+      // Header (stats + chart) stays fixed and only the span list scrolls in
+      // the remaining space. When the viewport is too short for the header
+      // itself (small window / landscape), fall back to whole-page scrolling.
       body: points == null
           ? const Center(child: CircularProgressIndicator())
-          : NestedScrollView(
-              headerSliverBuilder: (context, innerBoxIsScrolled) => [
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _StatsBar(stats: stats, duration: duration),
-                        const SizedBox(height: 16),
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(8, 16, 16, 8),
-                            child: _SessionChart(points: points, window: selectedSpan, start: summary.start),
-                          ),
+          : LayoutBuilder(
+              builder: (context, constraints) {
+                final header = Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _StatsBar(stats: stats, duration: duration),
+                      const SizedBox(height: 16),
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(8, 16, 16, 8),
+                          child: _SessionChart(points: points, window: selectedSpan, start: summary.start),
                         ),
-                        const SizedBox(height: 16),
-                        if (_spans.isNotEmpty)
-                          Text(l10n.spansTitle, style: Theme.of(context).textTheme.titleMedium)
-                        else
-                          Text(l10n.noSpans, style: TextStyle(color: Theme.of(context).colorScheme.outline)),
-                        const SizedBox(height: 8),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: 16),
+                      if (_spans.isNotEmpty)
+                        Text(l10n.spansTitle, style: Theme.of(context).textTheme.titleMedium)
+                      else
+                        Text(l10n.noSpans, style: TextStyle(color: Theme.of(context).colorScheme.outline)),
+                      const SizedBox(height: 8),
+                    ],
                   ),
-                ),
-              ],
-              body: ListView.builder(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                itemCount: _spans.length,
-                itemBuilder: (context, index) => _SpanTile(
-                  span: _spans[index],
-                  selected: index == selectedIndex,
-                  onTap: () => _toggleSpan(index),
-                ),
-              ),
+                );
+                final spanList = ListView.builder(
+                  shrinkWrap: constraints.maxHeight < _minFixedHeaderHeight,
+                  physics: constraints.maxHeight < _minFixedHeaderHeight
+                      ? const NeverScrollableScrollPhysics()
+                      : null,
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  itemCount: _spans.length,
+                  itemBuilder: (context, index) => _SpanTile(
+                    span: _spans[index],
+                    selected: index == selectedIndex,
+                    onTap: () => _toggleSpan(index),
+                  ),
+                );
+                if (constraints.maxHeight < _minFixedHeaderHeight) {
+                  return SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [header, spanList],
+                    ),
+                  );
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [header, Expanded(child: spanList)],
+                );
+              },
             ),
     );
   }
 }
+
+/// Below this viewport height the fixed header would leave no usable room
+/// for the span list, so the whole page scrolls instead.
+const double _minFixedHeaderHeight = 480;
 
 String _timeRange(ForwardSpan span) {
   return '${formatDateTime(span.start).substring(11)} - ${formatDateTime(span.end).substring(11)}';
@@ -179,6 +198,9 @@ class _SessionChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Points inside the selected window drive the axis bounds; the line data
+    // itself always covers the whole session so selecting a span animates as
+    // a smooth zoom instead of swapping the curve.
     final visiblePoints = switch (window) {
       null => points,
       final w => [
@@ -194,11 +216,11 @@ class _SessionChart extends StatelessWidget {
     }
 
     final theme = Theme.of(context);
-    final segments = splitByGaps(visiblePoints);
+    final segments = splitByGaps(points);
     final lineBars = <LineChartBarData>[];
     for (final segment in segments) {
       final budget =
-          (_maxPointsTotal * segment.length / visiblePoints.length).round().clamp(2, _maxPointsTotal);
+          (_maxPointsTotal * segment.length / points.length).round().clamp(2, _maxPointsTotal);
       final reduced = downsample(segment, budget);
       lineBars.add(LineChartBarData(
         spots: [for (final p in reduced) FlSpot(_minutes(p.ts), p.bpm.toDouble())],
@@ -269,6 +291,9 @@ class _SessionChart extends StatelessWidget {
           ),
           gridData: const FlGridData(drawVerticalLine: false),
           borderData: FlBorderData(show: false),
+          // Data covers the whole session even when zoomed to a span; clip
+          // everything outside the animated axis range.
+          clipData: const FlClipData.all(),
           lineTouchData: const LineTouchData(enabled: false),
           rangeAnnotations: RangeAnnotations(verticalRangeAnnotations: annotations),
           lineBarsData: lineBars,
